@@ -1,9 +1,28 @@
 {
   "name": "@saysol/serenity-theme-kits",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
-  "scripts": { "typecheck": "tsc --noEmit" },
-  "devDependencies": { "typescript": "5.9.3" },
-  "exports": { ".": "./src/index.ts", "./themes.css": "./src/themes.css" }
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./themes.css": "./src/themes.css"
+  },
+  "license": "MIT",
+  "files": [
+    "dist",
+    "src",
+    "10.23.0",
+    "10.5.2",
+    "build-lock.json",
+    "tsconfig.json"
+  ]
 }
