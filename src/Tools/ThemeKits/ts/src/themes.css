@@ -87,9 +87,35 @@
   --s-sidebar-link-radius: 0.45rem;
   --s-sidebar-link-margin: 0.2rem 0.45rem;
   --s-sidebar-link-active-bg: #cfe3f7;
+  --saysol-link-bg: var(--s-sidebar-link-active-bg);
 }
 
 :root[data-saysol-theme="logistics"] .content-header {
   border-inline-start: 0.45rem solid #b45217;
   padding-inline-start: 1rem;
+}
+
+/* Match the foreground and background as a pair, including legacy Serene
+   where the pane and icon colors are fixed instead of token-driven. */
+:root:is([data-saysol-theme="light"], [data-saysol-theme="dark"],
+         [data-saysol-theme="logistics"], [data-saysol-theme="future"]) .s-sidebar-pane {
+  background: var(--saysol-surface);
+  color: var(--saysol-text);
+
+  & .s-sidebar-link,
+  & .s-sidebar-link .s-sidebar-icon {
+    color: var(--saysol-text);
+  }
+
+  & .s-sidebar-link:is(:hover, :focus-visible),
+  & .active > .s-sidebar-link:not([data-bs-toggle]) {
+    background: var(--saysol-link-bg, var(--saysol-surface-alt));
+    color: var(--saysol-text);
+    text-decoration: underline;
+  }
+
+  & .s-sidebar-link:focus-visible {
+    outline: 3px solid var(--saysol-primary);
+    outline-offset: -3px;
+  }
 }
