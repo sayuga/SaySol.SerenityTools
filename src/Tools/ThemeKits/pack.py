@@ -38,7 +38,7 @@ with tempfile.TemporaryDirectory() as tmp:
     subprocess.run(['npm','run','typecheck'],cwd=p,check=True)
     subprocess.run(['node_modules/.bin/tsc','--noEmit','false','--declaration','--outDir','dist'],cwd=p,check=True)
     shutil.copy(p/'package-lock.json',p/'build-lock.json')
-    for target,anchor in [('10.5.2','@Html.StyleBundle("Base")'),('10.23.0','@Html.StyleBundle("Base" + rtl)')]:
+    for target,anchor in [('10.24.0','@Html.StyleBundle("Base" + rtl)')]:
         folder=p/target
         folder.mkdir()
         m=yaml.safe_load((here/'capsule.yaml').read_text())

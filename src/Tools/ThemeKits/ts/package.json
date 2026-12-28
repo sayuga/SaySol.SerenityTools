@@ -1,6 +1,6 @@
 {
   "name": "@saysol/serenity-theme-kits",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "private": true,
   "type": "module",
   "scripts": {
@@ -20,8 +20,7 @@
   "files": [
     "dist",
     "src",
-    "10.23.0",
-    "10.5.2",
+    "10.24.0",
     "build-lock.json",
     "tsconfig.json"
   ]
