@@ -9,6 +9,8 @@ out = Path(sys.argv[1]).resolve()
 # The source SHA is embedded in each manifest. Repacking the same version
 # from a subsequent documentation commit would silently change the bytes.
 frozen = {
+    "0.2.5": "db436cebcdd29d90252c47d36ea9b4303d1ec676",
+    "0.2.6": "f7e9020ea548d0d6330f372a6eaf4174d4dafdd6",
     "0.2.1": "c422b7a34ecc60d79c0505a3e59ed914516e162e",
     "0.2.2": "0153b8920991fb72f28059fd01fbc3e6aa5491c1",
     "0.2.3": "f8c83e3a78e9937a198d6e5d46b52d3c40a0f257",

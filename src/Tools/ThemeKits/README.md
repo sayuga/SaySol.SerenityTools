@@ -1,6 +1,8 @@
 # Theme Kits capsule
 
-Version: 0.2.0
+Catalog control version: 0.2.0
+
+Primary target: Serene 10.24.0 only. Private engineering candidates 0.2.5 and 0.2.6 remain unverified. See [current operator handoff](HANDOFF.md).
 Maturity: implemented TypeScript/CSS core; not Serenity-host verified
 
 Theme Kits supplies semantic design tokens and four initial visual kits: Light,

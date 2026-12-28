@@ -78,8 +78,6 @@ class ResolverTests(unittest.TestCase):
             RESOLVER.build_plan(catalog, self.host, ["one", "two"])
 
 
-
-
 class PrimaryTargetTests(unittest.TestCase):
     def test_only_exact_stable_serene(self):
         catalog = yaml.safe_load((ROOT / "catalog.yaml").read_text())

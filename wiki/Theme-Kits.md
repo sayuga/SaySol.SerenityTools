@@ -15,7 +15,7 @@ Logistics, and Future.
 | Wiki documentation version | `1.1.0` |
 | Maturity | Implemented core |
 | Installation state | **Blocked — Serenity host rendering is unverified** |
-| Last reviewed | 2026-09-24 |
+| Last reviewed | 2026-12-28 |
 
 | Lane | Serenity | Runtime | Compatibility evidence | Core test | Host installation test |
 | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ visible keyboard focus and appropriate contrast for status and interactive state
 Installation is blocked. The future verified manifest will declare exact asset
 placement/imports and must install only one copy of the theme stylesheet.
 
-### Installation testing state
+### Historical 0.2.0 installation testing state
 
 - Manifest/schema validation: passed.
 - TypeScript 5.9.3 strict type-check: passed.
@@ -95,3 +95,11 @@ See the [producer qualification record](../src/Tools/ThemeKits/REPORT.md) and [o
 ### Follow-up qualification
 
 The [remediation matrix](../src/Tools/ThemeKits/REMEDIATION.md) covers private 0.2.3 and 0.2.4 packages. Sidebar contrast passed sampled browser checks on 10.23.0. The 10.5.2 derivative is retired. Its license hold is historical. See the [consumer hold and staging instructions](../src/Tools/ThemeKits/HANDOFF.md). Both versions remain unverified.
+
+
+## Current primary target
+
+The private 0.2.5 and 0.2.6 archives target only Serene 10.24.0. See the
+[qualification record](../src/Tools/ThemeKits/SERENE-10.24.md) and
+[consumer handoff](../src/Tools/ThemeKits/HANDOFF.md). No ordinary
+installation or release is approved.

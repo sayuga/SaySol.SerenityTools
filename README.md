@@ -16,7 +16,9 @@ explicit Serenity compatibility lane.
 | Historical source only | 10.23.0 and earlier | Existing evidence retained | Concept provenance and upgrade analysis only |
 
 See [the compatibility matrix](docs/reference/compatibility-matrix.md) before
-using a recipe or package.
+using a recipe or package. Prefer open source, then in-house development.
+Paid dependencies require documented necessity and explicit owner approval.
+See the [stock dependency review](docs/reference/dependency-review.md).
 
 Contributors should follow the [development guide](docs/DEVELOPMENT.md). The
 complete wiki census is split between the detailed

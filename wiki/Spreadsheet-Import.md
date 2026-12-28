@@ -20,7 +20,9 @@ field keys, previewing conversions and errors, and committing authorized rows.
 
 | Lane | Serenity | Runtime | Compatibility evidence | Core test | Host installation test |
 | --- | --- | --- | --- | --- | --- |
-| Supported baseline | 10.5.2 | .NET 10 | Planned | Passed | Not tested |
+| Historical baseline | 10.5.2 | .NET 10 | Planned | Passed | Not tested |
+
+See [Compatibility](Compatibility.md) for the active 10.24.0 target. This tool has no host verification on that target.
 
 The capsule is visible in the catalog but the resolver correctly blocks it. Its
 framework-light core has passed .NET 10, TypeScript, schema, and

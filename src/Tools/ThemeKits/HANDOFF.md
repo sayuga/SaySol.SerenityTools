@@ -1,23 +1,73 @@
-# Private staging and consumer handoff
+# Serene 10.24.0 staging and integration
 
-**Hold all application installation.** These npm artifacts are independently consumable by isolated package tests. The production catalog remains at implemented 0.2.0. The developer snapshots do not change any consumer's acceptance or release status.
+Only exact 10.24.0 is active. Preserve 0.2.1–0.2.4 and their evidence unchanged.
+Use private 0.2.5 and 0.2.6 for the reviewed proof only. Check the package
+digests and source pins in [the qualification report](SERENE-10.24.md).
+Each tarball contains one 10.24.0 folder with its own catalog and manifest,
+MIT license, ESM, declarations, source, CSS and build lock. There are no
+ThemeKits runtime dependencies. Never use a mutable branch as a package pin.
 
-## Verify and reproduce
+## Stock validation and Windows acceptance
 
-1. Verify the packet hash from the delivery message, then run `sha256sum -c SHA256SUMS` in the extracted directory. Compare source and package pins in REPORT.md. Reject altered bytes or an unknown source. No version is published.
-2. Clone the included history with `git clone ThemeKits.bundle producer`. In an isolated environment with Node 24.22.3, npm 11.19.1, Python 3.12 and the requirements in producer/tools, run `bash reproduce.sh "$PWD/producer"`. The script clones both exact commits, validates both target overlays against the repository schemas, compiles with locked TypeScript 5.9.3 and compares npm bytes. It also tests refusal by the ordinary resolver and checks the public API in empty npm projects. Do not rebuild 0.2.4 from a later branch tip.
-3. Each archive contains MIT licensing, ESM, declarations, CSS, source, build lock and two exact catalog/manifest pairs. Keep each pair together. No host npm or NuGet dependency is added by ThemeKits. Do not copy the 10.5.2 experiment's dependency pins to a consumer. The separate ImageSharp license is included for review of that experiment only.
+On Linux follow the stock-control.sh procedure in the sandbox guide. On Windows
+use a clean profile, Visual Studio 2026 with the ASP.NET workload, SDK 10.0.405,
+Node 24.22.3 and npm 11.19.1. Record all versions. In a new working directory
+download Serene.Templates.10.24.0.nupkg from NuGet and compare Get-FileHash
+against the SHA-256 in sandbox/scripts/stock-control.sh. Use a fresh CLI home.
 
-## Isolated proof
+    dotnet new install ./Serene.Templates.10.24.0.nupkg
+    dotnet new serene -n Proof -o host
+    cd host/Proof.Web
 
-Use the operator guide in producer/src/Tools/ThemeKits/OPERATOR.md for stock generation, paired SQLite databases and Windows/VS2026 steps. Use separate CLI homes and clean disposable Git repositories. For 10.23.0, fresh.lock.json is the NuGet lock. Compare the official template hashes in environment.txt. Never launch the held 10.5.2 derivative without resolving licensing, rescanning and obtaining a clean build. A patched derivative cannot establish stock proof.
+Compare the npm lock digest with the stock script. Copy the reviewed
+sandbox/serene-10.24.0.lock.json as packages.lock.json. Run the following.
 
-The commands directory records this session's procedure. Paths, ports, trusted journal, pinned host HEAD and the separate local evidence directory bind it to a single experiment. It is not a general installer. The password literal for the synthetic account was replaced in the exported browser scripts by SYNTHETIC_PASSWORD. The receipt validator used build, dashboard and synthetic persistence checks. UI acceptance was separately logged. A new sandbox requires its own baseline and reviewed plan. Require exclusive access and reject drift or pre-existing metadata. Retain archives and receipts externally.
+    npm ci --ignore-scripts --no-audit
+    npm audit
+    dotnet tool restore
+    dotnet restore --locked-mode
+    dotnet list package --vulnerable --include-transitive
+    dotnet build -c Release --no-restore
 
-For a permitted sandbox use the exact manifest. The asset is copied from package/src/themes.css to Proof.Web/wwwroot/saysol-themekits.css. Require a unique Base anchor and one html opening in each layout. Reject existing data-saysol-theme or data-bs-theme bindings. 0.2.4 sets both attributes from one allowlisted host setting. The transient TypeScript applyTheme helper alone does not change Bootstrap mode or persist selection. Set SaySol__Theme to light, dark, logistics or future in the process environment and restart. Clear the variable to disable without uninstall. Restore it to re-enable. Check local CSS ordering, focus, selection, grid, form and native navigation. Stop if stored choices, generated files or unrelated paths would change.
+Review all audit findings. Record stock and generator hashes separately.
+Open the generated solution in VS2026 and repeat the Release build.
+For each of Default and Northwind use Microsoft.Data.Sqlite and a separate
+temporary file through Data__Default__ProviderName, Data__Default__ConnectionString
+and their Northwind equivalents. Set ASPNETCORE_URLS to http://127.0.0.1:5224
+and run dotnet run -c Release --no-build --no-launch-profile. Verify local
+sign-in, dashboard, create and update a synthetic category, restart, retrieve
+and delete it. Archive evidence before proceeding. No stock PASS means no edits.
 
-Check the previous receipt and exact before/after hashes before upgrading, rolling back or removing. Stage inverses in .saysol/transactions. Restore the full prior state on failure. Verify a trusted journal before recovery. Only a missing owned CSS file was approved for repair in this experiment. Preserve modified files and stop for review. Reverse exactly the inserted blocks, remove only the matching stylesheet and metadata, then compare the control tree and check native appearance. Keep user settings.
+## Isolated operations only
 
-## Independent consumer gate
+Require a reviewed plan on a clean disposable Proof.Web derivative. Verify
+HEAD, package SHA, both locks, exact project and Razor anchors. Reject
+symlinks, collisions, existing theme bindings or altered managed blocks.
+Copy the single CSS file under wwwroot and insert one hashed local link after
+the Base + rtl bundle. Apply the allowlisted theme and Bootstrap attributes
+on the two layout root elements exactly as declared. Use the transaction
+directory, exclusive access and trusted journal. Validate before recording
+sandbox receipts and lock. The historical trial cannot authorize another host.
 
-After a separate verification and distribution decision, obtain both exact approved archives from authorized staging and use a fresh pinned application derivative. Follow IMPORT-PROMPT.md and record schema-valid host facts. Run `python tools/resolve_install.py --catalog catalog.yaml --host facts.json --select saysol.serenity.theme-kits`. Stop on refusal. Current normal resolution must refuse. A dry run performs no writes. The experiment accepts only Proof.Web and cannot be retargeted by changing a version string. Independent host acceptance requires a reviewed importer and the full TK-01–12 matrix including security, accessibility, interruption, rollback, removal, reinstallation and IDE evidence. No consumer change was made.
+Hosts own SaySol__Theme. Set it to logistics, light, dark or future and restart.
+Clear it and restart to disable without removing the asset. Restore to re-enable.
+Unknown choices retain native appearance. The API helper alone does not
+persist selection or set Bootstrap mode. Verify tab focus, grid and dialog
+behavior, initial paint, mobile, RTL, chart legibility and keyboard access.
+
+Before upgrading from 0.2.5 to 0.2.6 or reverting, require a matching prior
+receipt and unchanged managed hashes. Check the Logistics copper to teal
+accent change and fixture continuity. Hold on drift. Restore a missing
+stylesheet only after scoped approval. Recover interrupted work only against
+a trusted journal and matching before/staged hashes. Remove only intact
+insertions, the owned stylesheet and matching metadata. Keep unrelated files
+and preferences. Recompare the control, reinstall and repeat on a fresh host.
+
+## Consumer hold
+
+Require a separate verification and staging decision before integration.
+Use a fresh pinned derivative and IMPORT-PROMPT.md, including host facts and
+the normal resolver. A refusal ends integration. No overrides. Independent
+consumers must review licensing (especially the stock demo map), validate
+their own project markers and complete TK-01–12 with an approved importer.
+This work does not grant any consumer release authority.
