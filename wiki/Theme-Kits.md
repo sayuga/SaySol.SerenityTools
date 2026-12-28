@@ -57,7 +57,9 @@ visible keyboard focus and appropriate contrast for status and interactive state
 Installation is blocked. The future verified manifest will declare exact asset
 placement/imports and must install only one copy of the theme stylesheet.
 
-### Historical 0.2.0 installation testing state
+### Installation testing state
+
+These results describe the historical 0.2.0 control.
 
 - Manifest/schema validation: passed.
 - TypeScript 5.9.3 strict type-check: passed.
