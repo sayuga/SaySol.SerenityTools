@@ -6,10 +6,21 @@ import yaml, jsonschema
 here = Path(__file__).resolve().parent
 root = here.parents[2]
 out = Path(sys.argv[1]).resolve()
-out.mkdir(exist_ok=True)
+# The source SHA is embedded in each manifest. Repacking the same version
+# from a subsequent documentation commit would silently change the bytes.
+frozen = {
+    "0.2.1": "c422b7a34ecc60d79c0505a3e59ed914516e162e",
+    "0.2.2": "0153b8920991fb72f28059fd01fbc3e6aa5491c1",
+    "0.2.3": "f8c83e3a78e9937a198d6e5d46b52d3c40a0f257",
+    "0.2.4": "f078cbd8a432e0689f6b7c34f53f5cafc66ec6af",
+}
 sha = subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+version = json.loads((here / "ts/package.json").read_text())["version"]
+if version in frozen and frozen[version] != sha:
+    raise SystemExit(f"Rebuild {version} at {frozen[version]} or choose an unused version")
 if subprocess.check_output(['git','status','--porcelain'],cwd=root):
     raise SystemExit('pack from a clean tree')
+out.mkdir(exist_ok=True)
 def write(p,data):
     p.write_text(yaml.safe_dump(data,sort_keys=False))
 def validate(data,name):
