@@ -86,3 +86,7 @@ tokens. Per-user preference and early-load integration remain host work.
 - Manifest: `src/Tools/ThemeKits/capsule.yaml`
 - Evidence ledger: `src/Tools/ThemeKits/EVIDENCE.md`
 - Catalog: `catalog.yaml`
+
+## Private candidates
+
+See the [producer qualification record](../src/Tools/ThemeKits/REPORT.md) and [operator handoff](../src/Tools/ThemeKits/OPERATOR.md). Candidate overlays in private archives are for isolated evaluation only. Normal installation remains blocked.

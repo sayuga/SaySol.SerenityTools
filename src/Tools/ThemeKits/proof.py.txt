@@ -1,0 +1,119 @@
+"""One reviewed disposable Linux instance only. Never an ordinary importer."""
+import json, hashlib, os, subprocess, sys, tarfile, tempfile
+from pathlib import Path
+import yaml, jsonschema
+
+root=Path('/tmp/qa/10.23.0')
+web=root/'Proof.Web'
+head='5a104320892720b701688842e89d24251a395fa0'
+pins={'0.2.1':'d6a6492643110122547e3db9a268bc19417904b60bd873bb2ec2c69a9478fe21',
+      '0.2.2':'405446afade1838a862081371b56cca93ba7ec552ae6541ce386555f7af759b4'}
+out=Path('/workspace/qualification')
+meta=root/'.saysol'
+lock=meta/'saysol.lock.yaml'
+receipt=meta/'installed/saysol.serenity.theme-kits.json'
+journal=meta/'transactions/theme.json'
+css=web/'wwwroot/saysol-themekits.css'
+allowed=[css]+[web/f'Views/Shared/_Layout{x}.cshtml' for x in ('Head','','NoNavigation')]
+schema=Path(__file__).resolve().parents[3]/'schema'
+def require(condition,msg):
+    if not condition: raise SystemExit(msg)
+def digest(data):
+    return hashlib.sha256(data).hexdigest() if data is not None else None
+def read(p):
+    return p.read_bytes() if p.exists() else None
+def encode(data):
+    return json.dumps(data,sort_keys=True,indent=2).encode()
+def put(p,data):
+    if data is None:
+        p.unlink(missing_ok=True)
+    else:
+        p.parent.mkdir(parents=True,exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=p.parent,delete=False) as t:
+            t.write(data)
+        os.replace(t.name,p)
+def git(*args):
+    return subprocess.check_output(['git',*args],cwd=root)
+def manifest(v):
+    data=(out/f'saysol-serenity-theme-kits-{v}.tgz').read_bytes()
+    require(digest(data)==pins[v],'checksum')
+    import io
+    with tarfile.open(fileobj=io.BytesIO(data)) as tar:
+        raw=tar.extractfile('package/10.23.0/capsule.yaml').read()
+        m=yaml.safe_load(raw)
+        jsonschema.validate(m,json.loads((schema/'capsule-install.schema.json').read_text()))
+        file,=m['installation']['files']
+        require(file['target']=='{{WebProjectPath}}/wwwroot/saysol-themekits.css','path')
+        return m,digest(raw),tar.extractfile('package/'+file['source']).read()
+def main(action):
+    paths=allowed+[receipt,lock]
+    require(root.resolve()==root and git('rev-parse','HEAD').decode().strip()==head,'identity')
+    for path in paths+[journal,web/'packages.lock.json']:
+        require(path.resolve()==path and all(not x.is_symlink() for x in [path,*path.parents]),'path escape')
+    require(list(root.glob('*/Proof.Web.csproj'))==[web/'Proof.Web.csproj'],'ambiguous')
+    require(read(web/'packages.lock.json')==git('show','HEAD:Proof.Web/packages.lock.json'),'dependency drift')
+    require((out/'restart.log').read_text().endswith('restart PASS\n'),'stock proof')
+    if action=='recover':
+        j=json.loads(journal.read_bytes())
+        require(len(j)==len(paths),'journal')
+        for p,(old,new) in zip(paths,j):
+            require(digest(read(p)) in (digest(bytes.fromhex(old) if old!=None else None),new),'recovery conflict')
+        for p,(old,_) in zip(paths,j): put(p,bytes.fromhex(old) if old!=None else None)
+        journal.unlink()
+        return
+    require(not journal.exists(),'recover first')
+    before={p:read(p) for p in paths}
+    after=dict(before)
+    require(receipt.exists()==lock.exists(),'partial metadata')
+    previous=None
+    if receipt.exists():
+        r=json.loads(before[receipt])
+        previous=r['version']
+        require(r['head']==head and r['artifact']==pins[previous] and r['lock']==digest(before[lock]),'identity drift')
+        old=manifest(previous)[0]
+        require(r['source']==old['capsule']['source_commit'],'source drift')
+        for p in allowed:
+            require(digest(before[p])==r['after'][str(p.relative_to(root))],'managed conflict')
+        for edit in old['installation']['edits']:
+            p=web/edit['target'].split('/',1)[1]
+            anchor=edit['anchor'].encode()
+            block=anchor+edit['content'].encode()
+            require(p in allowed and after[p].count(block)==1,'inverse')
+            after[p]=after[p].replace(block,anchor)
+        after[css]=after[receipt]=after[lock]=None
+    else:
+        require(not css.exists(),'collision')
+    for p in allowed[1:]:
+        require(after[p]==git('show','HEAD:'+str(p.relative_to(root))),'layout drift')
+    if action!='remove':
+        m,h,after[css]=manifest(action)
+        c=m['capsule']
+        for edit in m['installation']['edits']:
+            p=web/edit['target'].split('/',1)[1]
+            a=edit['anchor'].encode()
+            require(p in allowed and after[p].count(a)==1,'anchor')
+            after[p]=after[p].replace(a,a+edit['content'].encode())
+        if action==previous:
+            require(all(before[p]==after[p] for p in allowed),'drift')
+            print('identical');return
+        item=dict(id=c['id'],version=action,source_commit=c['source_commit'],manifest_sha256=h,receipt=str(receipt.relative_to(root)))
+        obj=dict(schema_version='1.0',toolset=dict(catalog_version='0.2.0',source_commit=c['source_commit']),host=dict(serenity_version='10.23.0',dotnet_version='10.0.405',lane='net10'),capsules=[item],shared_components=[])
+        jsonschema.validate(obj,json.loads((schema/'saysol-lock.schema.json').read_text()))
+        after[lock]=encode(obj)
+        hashes=lambda tree:{str(p.relative_to(root)):digest(tree[p]) for p in allowed}
+        after[receipt]=encode(dict(head=head,version=action,source=c['source_commit'],artifact=pins[action],before=hashes(before),after=hashes(after),lock=digest(after[lock]),ownership=m['ownership'],edits=m['installation']['edits'],dependencies=[],validation='Release build only; unverified sandbox',rollback=previous or 'remove'))
+    print(previous,'->',action,[str(p.relative_to(root)) for p in paths if before[p]!=after[p]],flush=True)
+    if '--apply' not in sys.argv:return
+    put(journal,encode([[before[p].hex() if before[p]!=None else None,digest(after[p])] for p in paths]))
+    try:
+        for p in allowed:
+            if before[p]!=after[p]:put(p,after[p])
+            if '--interrupt' in sys.argv:os._exit(77)
+        subprocess.run(['dotnet','build','-c','Release','--no-restore'],cwd=web,check=True)
+        require(all(read(p)==after[p] for p in allowed),'post-build drift')
+        for p in [lock,receipt]:put(p,after[p])
+        journal.unlink()
+    except BaseException:
+        main('recover')
+        raise
+if __name__=='__main__':main(sys.argv[1])

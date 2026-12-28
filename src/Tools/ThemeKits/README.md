@@ -16,3 +16,7 @@ No code has been promoted to `Serenity.SaySolShared`; this capsule is the sole
 owner of theme selection today.
 
 See `EVIDENCE.md` for core test results and the remaining host-validation gap.
+
+## Private reference qualification
+
+The approved exact targets are 10.5.2 and 10.23.0. Both private candidates remain blocked. See the [checkpoint](REPORT.md), [operator guide](OPERATOR.md) and [candidate notes](CANDIDATE.md). The root catalog remains the original control. Use pack.py only from a clean checkout of the exact candidate SHA. proof.py.txt records the disposable instance experiment and must never be used as an application installer.

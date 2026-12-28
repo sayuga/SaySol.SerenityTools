@@ -20,3 +20,7 @@ installation and declares no mutating host operations.
 Neither Serenity lane has loaded the stylesheet in a real host. Asset ordering,
 layout coverage, accessibility/contrast, persistence, no-flash startup, upgrade,
 repair, and uninstall remain unverified.
+
+## Private qualification checkpoint
+
+Both exact targets remain unverified. See the [producer report](REPORT.md) for the 10.5.2 dependency hold, partial 10.23.0 lifecycle proof and failed sidebar contrast. No change to prior evidence.
