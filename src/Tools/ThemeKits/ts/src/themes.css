@@ -83,13 +83,13 @@
 }
 
 :root[data-saysol-theme="logistics"] {
-  --s-sidebar-band-bg: linear-gradient(165deg, #10364a, #006c70);
+  --s-sidebar-band-bg: linear-gradient(165deg, #102d50 30%, #185682 85%, #bd6223);
   --s-sidebar-link-radius: 0.45rem;
   --s-sidebar-link-margin: 0.2rem 0.45rem;
-  --s-sidebar-link-active-bg: #cae8e5;
+  --s-sidebar-link-active-bg: #cfe3f7;
 }
 
 :root[data-saysol-theme="logistics"] .content-header {
-  border-inline-start: 0.35rem solid #00736d;
+  border-inline-start: 0.45rem solid #b45217;
   padding-inline-start: 1rem;
 }
