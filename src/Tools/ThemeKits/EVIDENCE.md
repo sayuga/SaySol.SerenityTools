@@ -24,3 +24,7 @@ repair, and uninstall remain unverified.
 ## Private qualification checkpoint
 
 Both exact targets remain unverified. See the [producer report](REPORT.md) for the 10.5.2 dependency hold, partial 10.23.0 lifecycle proof and failed sidebar contrast. No change to prior evidence.
+
+## Remediation • 2026-12-28 UTC
+
+The [follow-up matrix](REMEDIATION.md) records the sidebar correction, browser tests, scoped repair and lifecycle on a fresh 10.23.0 control. The separate 10.5.2 dependency experiment stopped at license validation. No maturity advancement.

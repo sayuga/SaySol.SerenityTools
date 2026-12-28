@@ -90,3 +90,7 @@ tokens. Per-user preference and early-load integration remain host work.
 ## Private candidates
 
 See the [producer qualification record](../src/Tools/ThemeKits/REPORT.md) and [operator handoff](../src/Tools/ThemeKits/OPERATOR.md). Candidate overlays in private archives are for isolated evaluation only. Normal installation remains blocked.
+
+### Follow-up qualification
+
+The [remediation matrix](../src/Tools/ThemeKits/REMEDIATION.md) covers private 0.2.3 and 0.2.4 packages. Sidebar contrast passed sampled browser checks on 10.23.0. The 10.5.2 derivative still requires a licensed build and host proof. See the [consumer hold and staging instructions](../src/Tools/ThemeKits/HANDOFF.md). Both versions remain unverified.
