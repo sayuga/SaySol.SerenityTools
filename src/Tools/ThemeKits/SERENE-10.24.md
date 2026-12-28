@@ -42,9 +42,15 @@ screenshots and logs with a reused state name show the latest invocation.
 |---|---|---|
 | TK-01 | PASS. Official stock Release build, native login, dashboard, SQLite category create/update, restart, read and delete. A second independent build used the committed control script. | restore.log, build.log, ci.log, stock24/stock.log and restart.log |
 | TK-02 | PASS for the bound producer trial only. One CSS asset, three anchored insertions, receipt and lock after build, sign-in and fixture validation. No general importer qualification. | run.log, managed.diff, first and second receipts and locks |
+| TK-03 | PASS for both versions in sampled Chromium reloads. Four choices matched the expected server selection, Bootstrap mode and populated primary token during the sampled frames. No claim about frames before measurement. | stock24/ui-*.log |
+| TK-04 | PASS. Disabled selection cleared both values and active tokens while keeping the stylesheet. Re-enabling Future restored dark mode and fixture access. | stock24/disabled.log and reenabled.log |
 | TK-05 | PASS for repeat install and approved missing CSS repair. Hashes including the unrelated file and metadata matched. | installed.sha and repair.log |
 | TK-06 | PASS on retry. 0.2.5 upgraded to 0.2.6 with the same synthetic category. | initial.log, upgrade.log and initial26.log |
+| TK-07 | PASS. Rollback restored 0.2.5 source, CSS, all three layouts, lock and persistent category. | rollback.receipt.json, rollback-build.log and conclusion.log |
 | TK-08 | PASS for tested interruptions, valid journal recovery, real symlink and modified-file refusal, corrupt archive and simulated missing locks/ambiguous target. Broader transaction safety remains open. | repair.log, negative.log, run.log and conclusion.log |
+| TK-09 | PASS. Both removals restored the tracked control and retained keep.txt. Final sign-in showed no loaded capsule stylesheet or active choice. The synthetic category was retrieved and deleted. | conclusion.log, remove25.log, remove26.log, stock24/removed.log |
+| TK-10 | PASS on this fresh derivative. Clean-clone rebuilds matched both archives. Reinstallation after removal reproduced the 0.2.6 payload and lock with the same fixture. | reinstall.log, reinstall.receipt.json and reproduction.log |
+| TK-11 | BLOCKED for comprehensive accessibility. Eight browser runs passed sampled sidebar contrast (minimum 9.90 to 1), focus outline, chart presence, native grid and dialog opening and 390px width tests. RTL, screen reader, complete keyboard navigation, chart contrast and full CSP review remain open. | stock24/ui-* logs and screenshots, sidebar.json |
 | TK-12 | Normal resolver refusal, both package rebuilds, schemas, core proofs and TypeScript passed. A verified installation is unauthorized. Windows/VS2026 NOT RUN. | tests.log, reproduction.log, core.log and validation.log |
 
 The initial upgrade timed out at a 4.5 second browser wait. The trial restored

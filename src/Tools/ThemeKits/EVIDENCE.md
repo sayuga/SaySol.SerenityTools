@@ -40,3 +40,5 @@ Stock 29d414e6df83c68f354281b2c1eeb2af54c7e69d, locked generator output
 eaebdba7bd3818cd4cea8a1c833b2ae6a3ebc928. Browser sign-in, dashboard,
 synthetic category CRUD and persistence across restart passed before edits.
 The application still requires a scoped plan and unverified maturity gate.
+
+The [10.24.0 report](SERENE-10.24.md) records both private package runs, recovery, repeat installation and the outstanding verification gates.
