@@ -22,7 +22,7 @@ jobs:
 
   capsule-dotnet:
     runs-on: ubuntu-latest
-    name: Capsule .NET proofs (Serenity 10.5+ baseline)
+    name: Capsule .NET core proofs
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -60,23 +60,19 @@ jobs:
           done
 
   sandbox-candidate:
-    name: Disposable sandbox candidate
+    name: Serene 10.24.0 stock build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "10.0.x"
+          dotnet-version: "10.0.405"
       - uses: actions/setup-node@v4
         with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: sandbox/host/package-lock.json
-      - name: Instantiate clean control host
-        run: ./sandbox/scripts/instantiate.sh "$RUNNER_TEMP/saysol-sandbox"
-      - name: Validate clean control host
-        run: "$RUNNER_TEMP/saysol-sandbox/sandboxctl" validate
-      - name: Preserve baseline evidence
+          node-version: "24.22.3"
+      - name: Generate and build locked stock control
+        run: ./sandbox/scripts/stock-control.sh "$RUNNER_TEMP/saysol-sandbox"
+      - name: Preserve build evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:

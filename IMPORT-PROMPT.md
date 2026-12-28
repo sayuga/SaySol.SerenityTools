@@ -4,6 +4,11 @@ Import selected SaySol SerenityTools capsules into a Serenity host. Treat
 `catalog.yaml`, each selected `capsule.yaml`, and their schemas as the only
 authorities for automated changes.
 
+Apply the [open-source-first integration policy](docs/DEVELOPMENT.md#open-source-first-integration-policy)
+to every dependency and asset. Prefer suitable open source, then an in-house
+solution. Stop for rights review when unclear. Paid licensing requires a
+documented necessity and explicit owner approval before adoption.
+
 ## Required sequence
 
 1. Identify the exact target repository, branch, and HEAD SHA. Require a clean

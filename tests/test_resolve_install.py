@@ -78,5 +78,25 @@ class ResolverTests(unittest.TestCase):
             RESOLVER.build_plan(catalog, self.host, ["one", "two"])
 
 
+
+
+class PrimaryTargetTests(unittest.TestCase):
+    def test_only_exact_stable_serene(self):
+        catalog = yaml.safe_load((ROOT / "catalog.yaml").read_text())
+        facts = {"dotnet_version": "10.0.16", "serenity_version": "10.24.0"}
+        self.assertEqual("net10", RESOLVER.identify_lane(catalog, facts))
+        for version in ("10.5.2", "10.23.0", "10.24", "10.24.0-rc.1",
+                        "10.24.0.1", "10.24.1", "10.25.0"):
+            with self.subTest(version=version), self.assertRaises(RESOLVER.ResolutionError):
+                RESOLVER.identify_lane(catalog, dict(facts, serenity_version=version))
+
+    def test_stock_dependency_lock(self):
+        lock = json.loads((ROOT / "sandbox/serene-10.24.0.lock.json").read_text())
+        packages = lock["dependencies"]["net10.0"]
+        self.assertEqual("10.24.0", packages["Serenity.Net.Web"]["resolved"])
+        self.assertEqual("4.159.0", packages["SkiaSharp"]["resolved"])
+        self.assertNotIn("SixLabors.ImageSharp", packages)
+
+
 if __name__ == "__main__":
     unittest.main()

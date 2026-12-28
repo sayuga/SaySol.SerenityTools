@@ -14,7 +14,7 @@ defaults:
 
 compatibility_lanes:
   net10:
-    serenity: ">=10.5.0 <11.0.0"
+    serenity: "=10.24.0"
     dotnet: "10.0"
     adapter: "Serenity10"
 

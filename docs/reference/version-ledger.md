@@ -13,11 +13,12 @@ This is a curated upgrade ledger, not a duplicate of Serenity's changelog.
 | 10.5.0 | Async handlers and behaviors; generated handlers now async | Any server extension that touches request handlers | Implement or derive from explicit sync/async behavior contracts and accept cancellation tokens |
 | 10.5.1 | Official docs can display older versions | Reference workflow | Link to the matching official-doc version during review |
 | 10.5.2 | Nullable annotations in templates/generators; async unit-of-work additions | Generated code, analyzers, server package APIs | Validate with `annotations` and optionally `enable`; prefer async transaction APIs in async code |
+| 10.23.0 | Prior stock proof using SkiaSharp | Historical ThemeKits evidence | Retain exact records |
+| 10.24.0 | Owner-selected primary target, official Serene template and SkiaSharp | All new proof work | Require locked stock validation and current capsule evidence |
 
 ## Upgrade review checklist
 
-Repository support begins at Serenity 10.5. Earlier entries remain only to
-explain why legacy wiki material may require redesign.
+Use exact 10.24.0. Earlier entries preserve evidence and explain legacy changes.
 
 - Runtime/SDK and IDE requirement changed?
 - NuGet or npm package names changed?

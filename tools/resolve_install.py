@@ -57,6 +57,9 @@ def satisfies(version: str, expression: str) -> bool:
 
 
 def identify_lane(catalog: dict[str, Any], host: dict[str, Any]) -> str:
+    # An exact stable lane excludes preview, partial and four-part versions.
+    if not re.fullmatch(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)", host["serenity_version"]):
+        raise ResolutionError("An exact stable Serenity version is required")
     matches = [
         lane
         for lane, rule in catalog["compatibility_lanes"].items()

@@ -12,8 +12,8 @@ explicit Serenity compatibility lane.
 
 | Lane | Serenity | Runtime and IDE | Purpose |
 | --- | --- | --- | --- |
-| Supported baseline | 10.5.x | .NET 10 / Visual Studio 2026 | All new and updated tools |
-| Historical source only | Earlier versions | Not tested or supported | Concept provenance and upgrade analysis only |
+| Primary development target | 10.24.0 | .NET 10 / Visual Studio 2026 | All new and updated tools |
+| Historical source only | 10.23.0 and earlier | Existing evidence retained | Concept provenance and upgrade analysis only |
 
 See [the compatibility matrix](docs/reference/compatibility-matrix.md) before
 using a recipe or package.
@@ -42,15 +42,13 @@ recipe, or implementation; planned placeholders are intentionally avoided.
 
 ## Run the sandbox
 
-The disposable sandbox is the canonical clean capsule-validation host:
+Use the exact free Serene 10.24.0 template and the [stock control procedure](wiki/Sandbox-Testing-Guide.md).
+Run from the repository with a new absolute path outside the checkout.
 
-    ./sandbox/scripts/preflight.sh
-    ./sandbox/scripts/instantiate.sh /tmp/saysol-sandbox-run-001
-    cd /tmp/saysol-sandbox-run-001
-    ./sandboxctl validate
+    ./sandbox/scripts/stock-control.sh /tmp/saysol-stock-001
 
-Proceed only when the final output is SAYSOL SANDBOX BASELINE: PASS. See the
-[Sandbox Testing Guide](wiki/Sandbox-Testing-Guide.md) for the full lifecycle.
+A build alone cannot authorize a capsule test. Record sign-in, dashboard, CRUD
+and restart proof before any capsule changes. The former scaffold is historical.
 
 ## Repository map
 
@@ -79,5 +77,5 @@ The first active track is export/import:
 2. Excel import: design a reusable upload, preview, column-map, validate, and
    commit workflow with a small host registration surface.
 
-The export recipe is ready for Serenity 10.5+ technical validation. The import
+The export recipe is ready for Serenity 10.24.0 technical validation. The import
 capsule has an implemented core but remains blocked until host validation.
