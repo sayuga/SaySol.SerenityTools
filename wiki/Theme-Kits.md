@@ -15,11 +15,12 @@ Logistics, and Future.
 | Wiki documentation version | `1.1.0` |
 | Maturity | Implemented core |
 | Installation state | **Blocked — Serenity host rendering is unverified** |
-| Last reviewed | 2026-09-24 |
+| Last reviewed | 2026-12-28 |
 
 | Lane | Serenity | Runtime | Compatibility evidence | Core test | Host installation test |
 | --- | --- | --- | --- | --- | --- |
-| Supported baseline | 10.5.2 | .NET 10 | Planned | Passed (TypeScript core) | Not tested |
+| Primary target | 10.24.0 | .NET 10 | Planned | See candidate evidence | Unverified |
+| Retired | 10.5.2 | .NET 10 | Planned | Passed (TypeScript core) | Not tested |
 
 ## Intended workflow
 
@@ -58,6 +59,8 @@ placement/imports and must install only one copy of the theme stylesheet.
 
 ### Installation testing state
 
+These results describe the historical 0.2.0 control.
+
 - Manifest/schema validation: passed.
 - TypeScript 5.9.3 strict type-check: passed.
 - Serenity 10.5.2 asset loading and full layout review: not tested.
@@ -86,3 +89,19 @@ tokens. Per-user preference and early-load integration remain host work.
 - Manifest: `src/Tools/ThemeKits/capsule.yaml`
 - Evidence ledger: `src/Tools/ThemeKits/EVIDENCE.md`
 - Catalog: `catalog.yaml`
+
+## Private candidates
+
+See the [producer qualification record](../src/Tools/ThemeKits/REPORT.md) and [operator handoff](../src/Tools/ThemeKits/OPERATOR.md). Candidate overlays in private archives are for isolated evaluation only. Normal installation remains blocked.
+
+### Follow-up qualification
+
+The [remediation matrix](../src/Tools/ThemeKits/REMEDIATION.md) covers private 0.2.3 and 0.2.4 packages. Sidebar contrast passed sampled browser checks on 10.23.0. The 10.5.2 derivative is retired. Its license hold is historical. See the [consumer hold and staging instructions](../src/Tools/ThemeKits/HANDOFF.md). Both versions remain unverified.
+
+
+## Current primary target
+
+The private 0.2.5 and 0.2.6 archives target only Serene 10.24.0. See the
+[qualification record](../src/Tools/ThemeKits/SERENE-10.24.md) and
+[consumer handoff](../src/Tools/ThemeKits/HANDOFF.md). No ordinary
+installation or release is approved.

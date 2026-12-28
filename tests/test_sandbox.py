@@ -39,5 +39,31 @@ class SandboxContractTests(unittest.TestCase):
         self.assertIn("Do not test a SaySol tool against a sandbox that has not first passed baseline validation.", guide)
 
 
+class StockControlTests(unittest.TestCase):
+    def test_stock_builder_follows_catalog_and_uses_lock(self):
+        catalog = yaml.safe_load((ROOT / "catalog.yaml").read_text())
+        lane = catalog["compatibility_lanes"]["net10"]
+        version = lane["serenity"].removeprefix("=")
+        script = ROOT / "sandbox/scripts/stock-control.sh"
+        self.assertTrue(script.stat().st_mode & stat.S_IXUSR)
+        content = script.read_text()
+        self.assertIn(f"Serene.Templates.{version}.nupkg", content)
+        self.assertIn(f"serene-{version}.lock.json", content)
+        self.assertIn("dotnet restore --locked-mode", content)
+        self.assertIn("npm ci --ignore-scripts", content)
+        self.assertNotIn("SAYSOL SANDBOX BASELINE: PASS", content)
+
+    def test_stock_builder_refuses_existing_or_relative_target(self):
+        import subprocess
+        import tempfile
+        script = ROOT / "sandbox/scripts/stock-control.sh"
+        with tempfile.TemporaryDirectory() as tmp:
+            for path in [tmp, "relative", str(ROOT / "sandbox/invalid-target")]:
+                with self.subTest(path=path):
+                    result = subprocess.run([str(script), path], capture_output=True)
+                    self.assertEqual(result.returncode, 2)
+            self.assertFalse(list(Path(tmp).iterdir()))
+
+
 if __name__ == "__main__":
     unittest.main()

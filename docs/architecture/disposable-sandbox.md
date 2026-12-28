@@ -1,5 +1,10 @@
 # Disposable sandbox architecture
 
+The primary development target is exact Serene 10.24.0. Generate each fresh
+control with sandbox/scripts/stock-control.sh. The retained sandbox/host and
+manifest.yaml refer to the historical 10.5.2 scaffold. The following tag
+rules apply to future promotion, independently of development selection.
+
 The approved baseline is an immutable Git tag. A working instance is a copy
 created by the bounded instantiate script; capsule installers mutate only that
 copy. Evidence is preserved outside it before disposal.

@@ -27,7 +27,9 @@ not installed or required by this capsule.
 
 | Lane | Serenity | Runtime | Compatibility evidence | Core test | Host installation test |
 | --- | --- | --- | --- | --- | --- |
-| Supported baseline | 10.5.2 | .NET 10 | Native source inventory completed | Passed (TypeScript core) | Not tested |
+| Historical baseline | 10.5.2 | .NET 10 | Native source inventory completed | Passed (TypeScript core) | Not tested |
+
+See [Compatibility](Compatibility.md) for the active 10.24.0 target. This tool has no host verification on that target.
 
 ## Source organization
 

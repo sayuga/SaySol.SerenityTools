@@ -21,7 +21,9 @@ legacy hand-written fetch, blob, and file-saver code with Serenity's native
 
 | Lane | Serenity | Runtime | Compatibility evidence | Host installation test |
 | --- | --- | --- | --- | --- |
-| Supported baseline | 10.5.2 | .NET 10 | Source verified | Not tested |
+| Historical baseline | 10.5.2 | .NET 10 | Source verified | Not tested |
+
+See [Compatibility](Compatibility.md) for the active 10.24.0 target. This tool has no host verification on that target.
 
 ## When to use it
 

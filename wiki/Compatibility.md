@@ -4,7 +4,8 @@
 
 | Lane | Serenity baseline | Runtime | Purpose |
 | --- | --- | --- | --- |
-| Supported | 10.5.2 | .NET 10 | Initial validation benchmark for all new and updated tools |
+| Primary target | 10.24.0 | .NET 10 | Exact stock control for new development |
+| Previous evaluations | 10.23.0 and 10.5.2 | .NET 10 | Historical evidence only |
 | Historical | Earlier versions | Not tested | Source interpretation and provenance only |
 
 Compatibility is asserted per capsule, not globally. A successful framework-
@@ -22,7 +23,7 @@ registration API works in the same lane.
 Exact build evidence belongs in each tool's evidence ledger. Compatibility
 ranges are narrowed when either boundary lacks evidence.
 
-`10.5+` is the repository's compatibility floor. It does not mean every later
-10.x release is automatically verified; evidence is recorded against exact
-versions, beginning with 10.5.2. Serenity versions below 10.5 are not tested,
-supported, or included in installation claims.
+The active catalog admits only exact 10.24.0. A new version requires a
+separate decision, pinned dependencies and fresh proof. Prior implementation
+ranges and inventories retain their original meaning. They do not authorize
+installation or imply qualification against the new target.

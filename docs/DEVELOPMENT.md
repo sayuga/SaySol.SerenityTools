@@ -65,15 +65,31 @@ A compiling legacy snippet is not evidence of a supported design.
 
 ## Supported validation baseline
 
-All new and updated tools target Serenity 10.5 or newer. The initial proof host
-is Serenity 10.5.2 on .NET 10. Earlier Serenity versions are historical research
-sources only and receive no compatibility, installation, upgrade, or regression
-testing. Do not add a legacy lane to a capsule unless repository policy is
-explicitly changed in the future.
+Use exact Serene 10.24.0 on .NET 10 as the single primary proof target.
+Keep prior results for provenance. Do not carry them forward as proof, block
+current development on a historical dependency, or advance the pin automatically.
+All existing maturity, behavioral and publication gates still apply.
 
-Version-specific integration belongs in a thin adapter when later Serenity
-10.x releases materially change an API. A wider 10.5+ range may be claimed only
-after its relevant boundaries have been tested.
+## Open-source-first integration policy
+
+For every integration, including libraries, native binaries, templates, fonts,
+icons, media, tools and services, first look for an appropriate open-source
+solution, starting with native Serenity capabilities. Check maintenance,
+security, accessibility, compatibility and redistribution rights. Record the
+source, exact version or digest, license, required notices, direct and transitive
+dependencies, and any build credentials or fees. Free tiers and source access
+alone do not establish open-source rights. Preserve required attribution.
+
+When no suitable open-source option exists, build the missing capability
+in-house using the narrowest maintainable adapter or component. Document
+the gap, ownership, tests, ongoing maintenance and removal path. Do not
+reimplement high-risk primitives merely to avoid a license fee.
+
+Paid licensing is a last resort. Stop before adding a paid dependency or
+accepting terms. Obtain explicit owner approval with the unavoidable need,
+rejected open-source and in-house options, total and recurring costs,
+distribution limits, renewal terms and exit plan. Unclear rights or new
+licensing requirements on upgrade trigger review. Never bypass enforcement.
 
 ## Repository discipline
 
