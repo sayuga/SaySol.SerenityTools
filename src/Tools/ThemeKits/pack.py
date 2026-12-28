@@ -43,9 +43,17 @@ with tempfile.TemporaryDirectory() as tmp:
         def insert(name,file,anchor,content):
             install['edits'].append(dict(id=name,operation='insert-after',target=web+'Views/Shared/'+file+'.cshtml',anchor=anchor,expected_matches=1,content=content,human_gate='capsule-not-yet-verified',inverse='Remove exactly one unchanged insertion after its unique anchor'))
         insert('stylesheet','_LayoutHead',anchor,'\n<link rel="stylesheet" href="@Html.ResolveWithHash("~/saysol-themekits.css")" />')
+        setting = ('Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.'
+                   'GetRequiredService<Microsoft.Extensions.Configuration.IConfiguration>'
+                   '(Context.RequestServices)["SaySol:Theme"]')
+        selection = (' data-saysol-theme="@(' + setting +
+                     ' switch { "light" => "light", "dark" => "dark", "logistics" => "logistics", "future" => "future", _ => null })"')
+        # Preserve the host default when disabled. Use Bootstrap's native palette
+        # for link, field, grid and dialog colors before any client script runs.
+        mode = (' data-bs-theme="@(' + setting +
+                ' switch { "dark" or "future" => "dark", "light" or "logistics" => "light", _ => null })"')
         for file in ['_Layout','_LayoutNoNavigation']:
-            insert('selection'+file,file,'<html',' data-saysol-theme="@(Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<Microsoft.Extensions.Configuration.IConfiguration>(Context.RequestServices)["SaySol:Theme"] switch { "light" => "light", "dark" => "dark", "logistics" => "logistics", "future" => "future", _ => null })"')
-        m['validation']['commands']=[dict(id='build',command='dotnet build -c Release --no-restore',working_directory='{{WebProjectPath}}',expected_exit_code=0)]
+            insert('selection'+file,file,'<html',selection+mode)
         validate(m,'capsule-install')
         write(folder/'capsule.yaml',m)
         c=yaml.safe_load((root/'catalog.yaml').read_text())

@@ -119,3 +119,11 @@
     outline-offset: -3px;
   }
 }
+
+:root:is([data-saysol-theme="dark"], [data-saysol-theme="future"]) {
+  --s-column-header: var(--saysol-text);
+  --s-column-footer: var(--saysol-text);
+  --s-alt-row-bg: var(--saysol-surface);
+  --bs-link-color-rgb: 147, 197, 253;
+  --bs-link-hover-color-rgb: 224, 242, 254;
+}
